@@ -1,0 +1,29 @@
+{
+  "name": "budjetti",
+  "version": "1.0.0",
+  "description": "Budgeting helper application",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "format": "prettier --write .",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mtreinik/budjetti.git"
+  },
+  "author": "Mikko Reinikainen",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/mtreinik/budjetti/issues"
+  },
+  "homepage": "https://github.com/mtreinik/budjetti#readme",
+  "dependencies": {
+    "csv-parse": "^6.1.0",
+    "csv-stringify": "^6.6.0",
+    "prettier": "^3.8.1"
+  },
+  "devDependencies": {
+    "@types/node": "^25.3.2"
+  }
+}
