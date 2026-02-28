@@ -1,0 +1,2 @@
+# budjetti
+Budgeting helper application
