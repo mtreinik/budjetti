@@ -5,6 +5,8 @@ Budgeting helper application
 ## Usage
 
 ```
+nvm use
+npm install
 node index.ts bank-records.csv account-rules.json
 ```
 
@@ -32,15 +34,15 @@ and `account-rules.json` is a JSON file with the following structure:
     "Tili": 101,
     "amountSign": "positive",
     "match": {
-      "Nimi": "VIHDIN KUNTA",
-      "Viesti": "Palkka"
+      "Nimi": ["VIHDIN KUNTA"],
+      "Viesti": ["Palkka"]
     }
   },
   {
     "Tili": 102,
     "amountSign": "positive",
     "match": {
-      "Nimi": "REAKTOR INNOVATIONS OY"
+      "Nimi": ["REAKTOR INNOVATIONS OY"]
     }
   },
   ...
@@ -48,7 +50,14 @@ and `account-rules.json` is a JSON file with the following structure:
     "Tili": 201,
     "amountSign": "negative",
     "match": {
-      "Nimi": "NORDEA LAINAT"
+      "Nimi": ["NORDEA LAINAT"]
+    }
+  },
+  {
+    "Tili": 211,
+    "amountSign": "negative",
+    "match": {
+      "Nimi": ["ABC ", "ST1", "NESTE EXPRESS "]
     }
   }
 ]

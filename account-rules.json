@@ -1,15 +1,31 @@
 [
   {
-    "Nimi": "NORDEA LAINAT",
-    "Tili": 201
+    "Tili": 101,
+    "amountSign": "positive",
+    "match": {
+      "Nimi": ["VIHDIN KUNTA"],
+      "Viesti": ["Palkka"]
+    }
   },
   {
-    "Nimi": "Caruna Oy",
-    "Tili": 202
+    "Tili": 102,
+    "amountSign": "positive",
+    "match": {
+      "Nimi": ["REAKTOR INNOVATIONS OY"]
+    }
   },
   {
-    "Nimi": "Fortum Asiakaspalvelu Oy",
-    "Tili": 202
+    "Tili": 201,
+    "amountSign": "negative",
+    "match": {
+      "Nimi": ["NORDEA LAINAT"]
+    }
   },
-
+  {
+    "Tili": 211,
+    "amountSign": "negative",
+    "match": {
+      "Nimi": ["ABC ", "ST1", "NESTE EXPRESS "]
+    }
+  }
 ]

@@ -19,23 +19,30 @@ type BankRecord = {
 type AccountRule = {
   Tili: number
   amountSign: 'positive' | 'negative'
-  match: Record<string, string>
+  match: Record<string, Array<string>>
 }
 
 function loadRules(): AccountRule[] {
-  const rulesData = fs.readFileSync('./account-rules.json', 'utf8')
+  const localAccountRulesPath = './local-account-rules.json'
+  const accountRulesPath = './account-rules.json'
+  const path = fs.existsSync(localAccountRulesPath)
+    ? localAccountRulesPath
+    : accountRulesPath
+  const rulesData = fs.readFileSync(path, 'utf8')
   return JSON.parse(rulesData) as AccountRule[]
 }
 
 function evaluateRule(record: BankRecord, rule: AccountRule): boolean {
-  const amountSign = record.Määrä > 0 ? 'positive' : 'negative'
+  const amountSign = record.Määrä >= 0 ? 'positive' : 'negative'
   if (rule.amountSign !== amountSign) {
     return false
   }
 
-  return Object.entries(rule.match).every(([field, value]) => {
+  return Object.entries(rule.match).every(([field, values]) => {
     const fieldValue = String(record[field as keyof BankRecord])
-    return fieldValue.toLowerCase().includes(value.toLowerCase())
+    return values.some((value) =>
+      fieldValue.toLowerCase().includes(value.toLowerCase())
+    )
   })
 }
 
